@@ -8,11 +8,11 @@ import (
 )
 
 func main() {
-	logI :=  log.New(os.Stdout, "Server", log.LstdFlags)
+	logI := log.New(os.Stdout, "Server", log.LstdFlags)
 	srv := server.Router(logI)
-	logI.Println("Start server")
+
 	err := srv.HttpServer.ListenAndServe()
-	if err != nil{
+	if err != nil {
 		logI.Fatal(err)
 	}
 }
