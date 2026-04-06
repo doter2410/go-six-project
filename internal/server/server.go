@@ -16,7 +16,7 @@ type Server struct {
 
 func Router(logI *log.Logger) *Server {
 	r := chi.NewRouter()
-	r.Get("/", handlers.HandlerIndex)
+	r.HandleFunc("/", handlers.HandlerIndex)
 	r.Post("/upload", handlers.HandlerUpload)
 
 	var server = &Server{
